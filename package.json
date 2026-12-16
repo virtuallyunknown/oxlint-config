@@ -1,0 +1,45 @@
+{
+    "name": "@virtuallyunknown/oxlint-config",
+    "version": "0.0.1",
+    "description": "Shared oxlint config",
+    "keywords": [
+        "lint",
+        "oxc",
+        "oxlint",
+        "oxlint-config"
+    ],
+    "license": "MIT",
+    "author": "virtuallyunknown",
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "rm -rf ./dist && tsc -p tsconfig.build.json",
+        "typecheck": "tsc",
+        "lint": "oxlint",
+        "prepack": "pnpm run build"
+    },
+    "devDependencies": {
+        "@stylistic/eslint-plugin": "^6.1.0",
+        "oxlint": "^1.98.0",
+        "tsrs": "^7.1.0-rc.4",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@stylistic/eslint-plugin": "^6.1.0",
+        "oxlint": "^1.97.0",
+        "tsrs": "^7.1.0-rc.1"
+    }
+}

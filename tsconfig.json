@@ -1,0 +1,33 @@
+{
+  // Editor and type checking for the whole repo (`pnpm typecheck`).
+  // The build uses tsconfig.build.json, which narrows this to src/.
+  "compilerOptions": {
+    // Environment
+    "module": "nodenext",
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": [],
+
+    // Type checking
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // Modules
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    // oxlint loads oxlint.config.ts (and through it src/) with Node's
+    // type stripping, so only erasable TypeScript syntax is allowed
+    "erasableSyntaxOnly": true,
+    // write `.ts` in relative imports; tsc rewrites them to `.js` in the output
+    "rewriteRelativeImportExtensions": true,
+
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "oxlint.config.ts"]
+}

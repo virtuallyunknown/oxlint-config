@@ -1,0 +1,11 @@
+{
+  // Compiles src/ to dist/ for publishing (`pnpm build`).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "noEmit": false,
+    "declaration": true
+  },
+  "include": ["src"]
+}
