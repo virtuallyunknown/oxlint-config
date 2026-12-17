@@ -1,0 +1,47 @@
+name: Release
+
+# Runs when a version tag (vX.Y.Z) is pushed, see "Publishing" in readme.md.
+# Pushing commits alone never starts it.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read # check out the repository
+      id-token: write # npm trusted publishing (OIDC), which also adds provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      # installs the pnpm version from devEngines.packageManager in package.json
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Check that the tag matches package.json
+        run: |
+          expected="v$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($expected)"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+
+      # prepack builds dist/; no token: pnpm authenticates through OIDC
+      - run: pnpm publish
