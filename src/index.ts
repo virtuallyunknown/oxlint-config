@@ -16,7 +16,7 @@ export {
     configReact,
     configStylistic,
     configTypescript,
-    configUnicorn
+    configUnicorn,
 };
 
 /**
